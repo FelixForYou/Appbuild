@@ -222,7 +222,7 @@ fun LauncherRoot(
         ) {
             ThemeSheet(
                 current = vm.theme,
-                onSelect = vm::setTheme,
+                onSelect = vm::selectTheme,
                 onClose = { themeOpen = false },
             )
         }

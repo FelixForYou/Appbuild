@@ -133,7 +133,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun setTheme(t: LauncherTheme) {
+    fun selectTheme(t: LauncherTheme) {
         theme = t
         prefs.edit().putString("theme", t.name).apply()
     }
