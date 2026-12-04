@@ -36,6 +36,17 @@ ThemeData buildMintTheme(Color accent) {
     colorScheme: scheme,
     scaffoldBackgroundColor: MintColors.background,
     fontFamily: 'Roboto',
+    splashFactory: InkRipple.splashFactory,
+    visualDensity: VisualDensity.compact,
+    listTileTheme: const ListTileThemeData(
+      iconColor: MintColors.textSecondary,
+      contentPadding: EdgeInsets.symmetric(horizontal: 18),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: Colors.transparent,
+      modalBackgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+    ),
     appBarTheme: const AppBarTheme(
       backgroundColor: MintColors.background,
       foregroundColor: MintColors.textPrimary,
@@ -80,6 +91,7 @@ class MintMotion {
   static const spring = Cubic(0.22, 1.2, 0.36, 1.0);
   static const standard = Curves.easeOutCubic;
   static const fast = Duration(milliseconds: 160);
+  static const quick = Duration(milliseconds: 120);
   static const medium = Duration(milliseconds: 280);
   static const slow = Duration(milliseconds: 420);
 }

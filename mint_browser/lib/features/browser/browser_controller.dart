@@ -24,8 +24,10 @@ class BrowserState {
 ///   tabs dispose their controller immediately.
 class BrowserController extends StateNotifier<BrowserState> {
   BrowserController(this._history) : super(BrowserState(tabs: [BrowserTabModel()], activeId: '')) {
-    _restore();
+    restored = _restore();
   }
+  /// Completes once the saved session has been loaded (or a fresh tab made).
+  late final Future<void> restored;
   final HistoryRepository _history;
   final controllers = <String, InAppWebViewController>{};
   Timer? _saveDebounce;

@@ -2,16 +2,18 @@ package com.mint.mint_browser
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 /**
  * Native Android bridge for MINT BROWSER.
- * Exposes a single, narrow channel: opening an incoming VIEW intent URL in
- * the Dart browser controller. No arbitrary JS/native bridge is exposed to
- * web content.
+ * One narrow channel for the Dart side: incoming http(s) VIEW intents, plus
+ * starting/stopping the system-wide floating browser window. Nothing here is
+ * exposed to web content.
  */
 class MainActivity : FlutterActivity() {
     private val channelName = "com.mint.mint_browser/intents"
@@ -35,6 +37,28 @@ class MainActivity : FlutterActivity() {
         channel?.setMethodCallHandler { call, result ->
             when (call.method) {
                 "takePendingUrl" -> { result.success(pendingUrl); pendingUrl = null }
+                "startFloating" -> {
+                    if (!Settings.canDrawOverlays(this)) {
+                        // Send the user to "Display over other apps" for MINT.
+                        startActivity(
+                            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+                        )
+                        result.success("needs_permission")
+                    } else {
+                        val url = FloatingWindowService.safeUrl(call.argument<String>("url"))
+                        val i = Intent(this, FloatingWindowService::class.java)
+                            .setAction(FloatingWindowService.ACTION_SHOW)
+                            .putExtra(FloatingWindowService.EXTRA_URL, url)
+                        if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
+                        // Leave the app so the floating window sits over whatever is next.
+                        moveTaskToBack(true)
+                        result.success("ok")
+                    }
+                }
+                "stopFloating" -> {
+                    stopService(Intent(this, FloatingWindowService::class.java))
+                    result.success(null)
+                }
                 else -> result.notImplemented()
             }
         }

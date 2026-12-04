@@ -15,7 +15,6 @@ class SettingsScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final set = ref.read(settingsProvider.notifier);
     final adblock = ref.read(adBlockServiceProvider);
-    final blocked = ref.watch(blockedCountProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Pengaturan')),
@@ -61,7 +60,7 @@ class SettingsScreen extends ConsumerWidget {
         SwitchListTile(
           secondary: const Icon(Icons.shield_rounded),
           title: const Text('Ad Blocker'),
-          subtitle: Text('Request yang diblokir sesi ini: $blocked'),
+          subtitle: const Text('Memblokir domain iklan & pelacak langsung di mesin WebView'),
           value: s.adBlockEnabled,
           onChanged: (v) => set.update((x) => x.copyWith(adBlockEnabled: v)),
         ),

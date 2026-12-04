@@ -33,7 +33,7 @@ lib/
     download_service.dart   Dio: progress, pause (partial file), resume (HTTP Range), cancel
   features/
     browser/                BrowserScreen (omnibox + saran + toolbar), multi-tab controller,
-                            MintWebView (engine per tab), FloatingBrowser, TabSwitcher, error page
+                            MintWebView (engine per tab), TabSwitcher, error page
     home/                   homepage: shortcut + terakhir dikunjungi
     bookmarks/ history/ downloads/ sessions/ settings/
 android/.../MainActivity.kt bridge intent VIEW http/https -> Dart (channel sempit, divalidasi skema)
@@ -75,3 +75,17 @@ latar belakang selain debounce simpan tab, dan animasi memakai kurva pegas berba
 
 Push folder ini ke repo GitHub (sebagai root repo), buka tab **Actions → Build APK → Run workflow**.
 Hasil: artifact `mint-browser-apk` berisi `app-release.apk` (ditandatangani debug key; ganti keystore untuk Play Store).
+
+## Floating Browser (di luar aplikasi)
+
+Menu ⋮ → **Floating** membuka jendela browser native (`FloatingWindowService`, Kotlin) yang tampil
+di atas aplikasi lain. Butuh izin "Tampil di atas aplikasi lain" (diminta otomatis saat pertama kali).
+Jendela bisa digeser, di-resize (pojok kanan bawah), diminimalkan jadi bubble, dibuka di MINT (↗), atau
+ditutup (✕ / tombol Tutup di notifikasi). Hanya http/https; SSL error dibatalkan.
+
+## Catatan performa
+
+- Ad blocker native (`contentBlockers`), tanpa round-trip Dart per request.
+- Tab latar di-pause; maksimal 4 WebView hidup, sisanya dimuat ulang saat dibuka.
+- Rebuild layar dipersempit (progress/URL tidak lagi membangun ulang seluruh layar).
+- "Glass" memakai gradien translusen; blur nyata hanya di beranda/tab switcher (di atas WebView blur tidak bekerja dan mahal).
