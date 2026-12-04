@@ -90,7 +90,7 @@ class FloatingWindowService : Service() {
     private var bubble: TextView? = null
     private var web: WebView? = null
     private var urlField: EditText? = null
-    private var progress: ProgressBar? = null
+    private var loadBar: ProgressBar? = null
     private var panelParams: WindowManager.LayoutParams? = null
     private var bubbleParams: WindowManager.LayoutParams? = null
     private var panelAttached = false
@@ -264,7 +264,7 @@ class FloatingWindowService : Service() {
             )
             visibility = View.INVISIBLE
         }
-        progress = bar
+        loadBar = bar
         column.addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(2)))
 
         // ── web view ──
@@ -361,12 +361,12 @@ class FloatingWindowService : Service() {
                 }
 
                 override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
-                    progress?.visibility = View.VISIBLE
+                    loadBar?.visibility = View.VISIBLE
                     syncUrl(url)
                 }
 
                 override fun onPageFinished(view: WebView, url: String?) {
-                    progress?.visibility = View.INVISIBLE
+                    loadBar?.visibility = View.INVISIBLE
                     syncUrl(url)
                 }
 
@@ -386,7 +386,7 @@ class FloatingWindowService : Service() {
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onProgressChanged(view: WebView, newProgress: Int) {
-                    progress?.progress = newProgress
+                    loadBar?.progress = newProgress
                 }
             }
             setDownloadListener { url, _, _, _, _ -> openInApp(url) }
