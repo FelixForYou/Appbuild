@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#0B0B0D"
+        android:pathData="M0,0h108v108h-108z"/>
+    <!-- monogram KX putih flat -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M24,30h9v48h-9z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M33,54 L58,30h11 L47,51 L84,30h-11 L58,44 L69,54 L58,64 L73,78h11 L47,57 L69,78H58 L33,54z"/>
+</vector>
