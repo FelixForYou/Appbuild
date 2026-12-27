@@ -48,7 +48,7 @@ dependencies {
 android {
     sourceSets {
         getByName("main") {
-            java { exclude("com/example/**") }
+            java { exclude("**/com/example/**") }
             res {
                 exclude("drawable/ic_launcher_foreground.xml")
                 exclude("mipmap-anydpi-v26/**")
@@ -60,5 +60,5 @@ android {
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    exclude("com/example/**")
+    exclude("**/com/example/**")
 }
