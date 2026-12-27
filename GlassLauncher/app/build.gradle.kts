@@ -43,3 +43,18 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
 }
+
+// Branch komiklix: abaikan sisa source GlassLauncher lama di folder ini
+android {
+    sourceSets {
+        getByName("main") {
+            java { exclude("com/example/**") }
+            res {
+                exclude("drawable/ic_launcher_foreground.xml")
+                exclude("mipmap-anydpi-v26/**")
+                exclude("values/colors.xml")
+                exclude("values/strings.xml")
+            }
+        }
+    }
+}
